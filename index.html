@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      background-color: #f1f6fa;
+      color: #334155;
+    }
+    .slide-item {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.1s ease-in-out;
+      pointer-events: none;
+    }
+    .slide-item.active {
+      opacity: 1;
+      z-index: 10;
+      pointer-events: auto;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .animate-slide-up { animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-0">
+
+  
+  <header class="bg-sky-700 text-white py-4 px-5 shadow-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="bg-white/15 p-2 rounded-xl hidden sm:flex items-center justify-center">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="text-[11px] sm:text-xs text-sky-100/90 tracking-wider">ご家族向け面会・病棟案内</p>
+          <h1 class="text-base sm:text-xl md:text-2xl font-bold tracking-wide leading-tight">
+                      </h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  
+  <div class="max-w-6xl w-full mx-auto flex-1 flex flex-col md:flex-row gap-5 sm:gap-6 p-4 sm:p-6">
+
+    
+    <aside class="hidden md:block md:w-72 shrink-0">
+      <nav aria-label="案内メニュー" class="flex flex-col gap-2 bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200/80 md:sticky md:top-24">
+        <button onclick="switchTab('home')" data-tab="home" class="tab-btn text-left px-4 py-3 rounded-xl font-bold text-base transition flex items-center gap-2.5 cursor-pointer">
+          <span class="text-lg">🏠</span><span>ホーム</span>
+        </button>
+        <button onclick="switchTab('about')" data-tab="about" class="tab-btn text-left px-4 py-3 rounded-xl font-bold text-base transition flex items-center gap-2.5 cursor-pointer">
+          <span class="text-lg">🏥</span><span>PICUについて</span>
+        </button>
+        <button onclick="switchTab('rules')" data-tab="rules" class="tab-btn text-left px-4 py-3 rounded-xl font-bold text-base transition flex items-center gap-2.5 cursor-pointer">
+          <span class="text-lg">📋</span><span>面会規則</span>
+        </button>
+        <button onclick="switchTab('rehab')" data-tab="rehab" class="tab-btn text-left px-4 py-3 rounded-xl font-bold text-base transition flex items-center gap-2.5 cursor-pointer">
+          <span class="text-lg">🌱</span><span>リハビリテーションについて</span>
+        </button>
+        <button onclick="switchTab('pdf')" data-tab="pdf" class="tab-btn text-left px-4 py-3 rounded-xl font-bold text-base transition flex items-center gap-2.5 cursor-pointer">
+          <span class="text-lg">📄</span><span>詳細な案内（PDF）</span>
+        </button>
+        <button onclick="switchTab('video')" data-tab="video" class="tab-btn text-left px-4 py-3 rounded-xl font-bold text-base transition flex items-center gap-2.5 cursor-pointer">
+          <span class="text-lg">🎬</span><span>動画で見るPICU案内</span>
+        </button>
+        
+        <button onclick="switchTab('comingsoon')" data-tab="comingsoon" class="tab-btn text-left px-4 py-3 rounded-xl font-bold text-base transition flex items-center justify-between cursor-pointer border-t border-slate-100 mt-1 pt-3">
+          <span class="flex items-center gap-2.5">
+            <span class="text-lg">✨</span>
+            <span>準備中</span>
+          </span>
+                      <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">準備中</span>
+                  </button>
+      </nav>
+    </aside>
+
+    
+    <main class="flex-1 w-full bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-8 min-h-[540px]">
+
+      
+      <section id="panel-home" class="tab-panel animate-fade-in space-y-8">
+        
+        
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-sky-800 border-b-2 border-sky-100 pb-2.5 mb-4 flex items-center gap-2">
+            <span>📢</span><span>病棟からのお知らせ</span>
+          </h2>
+          <div class="divide-y divide-slate-200/70 bg-slate-50/80 rounded-2xl border border-slate-200/80 px-4 sm:px-5">
+                          <p class="py-4 text-sm text-slate-500">現在新しいお知らせはありません。</p>
+                      </div>
+        </div>
+      </section>
+
+      
+      <section id="panel-about" class="tab-panel hidden animate-fade-in space-y-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-sky-800 border-b-2 border-sky-100 pb-3 flex items-center gap-2.5">
+          <span>🏥</span><span>PICUについて</span>
+        </h2>
+        <div class="text-base text-slate-700 leading-loose">
+          PICUとは小児集中治療室の略で、長時間の手術後の患者さんや、生命にかかわる重症な患者さんが治療を行う場所となります<br>専門の医師・看護師・多職種チームが24時間体制でお子様の回復をサポートいたします。        </div>
+      </section>
+
+      
+      <section id="panel-rules" class="tab-panel hidden animate-fade-in space-y-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-sky-800 border-b-2 border-sky-100 pb-3 flex items-center gap-2.5">
+          <span>📋</span><span>面会時間・面会規則</span>
+        </h2>
+        <div class="bg-sky-50 border-l-4 border-sky-600 p-5 rounded-r-2xl">
+          <h3 class="text-sm font-bold text-sky-800 mb-1.5">🕒 面会時間</h3>
+          <p class="text-lg sm:text-xl font-bold text-slate-800">11:00～16:00<br>16:00～20:00</p>
+                      <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">※緊急処置や検査が発生した場合、面会まで少しお待ちいただく、もしくは面会中でも退室をお願いする場合がございます。予めご了承ください。</p>
+                  </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-800 mb-3">面会時のお願い</h3>
+          <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+                          <li class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                <span class="text-sky-600 font-bold mt-0.5">✔</span>
+                <span class="leading-relaxed">面会は原則、</span>
+              </li>
+                          <li class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                <span class="text-sky-600 font-bold mt-0.5">✔</span>
+                <span class="leading-relaxed">・ご両親、祖父母まで</span>
+              </li>
+                          <li class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                <span class="text-sky-600 font-bold mt-0.5">✔</span>
+                <span class="leading-relaxed">※祖父母のみでの面会はできないため、必ず両親のどちらかと一緒に交互にお願いします。</span>
+              </li>
+                          <li class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                <span class="text-sky-600 font-bold mt-0.5">✔</span>
+                <span class="leading-relaxed">風邪症状がある方は面会をご遠慮ください。</span>
+              </li>
+                          <li class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                <span class="text-sky-600 font-bold mt-0.5">✔</span>
+                <span class="leading-relaxed">PICU内では携帯電話・スマートフォンは機内モードに設定をお願いします。</span>
+              </li>
+                          <li class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                <span class="text-sky-600 font-bold mt-0.5">✔</span>
+                <span class="leading-relaxed">動画や写真の撮影は可能です。</span>
+              </li>
+                          <li class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                <span class="text-sky-600 font-bold mt-0.5">✔</span>
+                <span class="leading-relaxed">※他の患者さんやスタッフが映りこまないよう配慮をお願いします。またSNS等へのアップロードもご遠慮ください。</span>
+              </li>
+                      </ul>
+        </div>
+      </section>
+
+      
+      <section id="panel-rehab" class="tab-panel hidden animate-fade-in space-y-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-sky-800 border-b-2 border-sky-100 pb-3 flex items-center gap-2.5">
+          <span>🌱</span><span>リハビリテーションについて</span>
+        </h2>
+        <div class="text-base text-slate-700 leading-loose">
+          PICUでは治療の早期段階から理学療法士を中心に医師や看護師と連携し、呼吸リハビリや早期離床、発達・遊びのサポートを行っています。一般病棟へ転棟後も必要と判断された場合は継続してリハビリを実施することもあります。        </div>
+      </section>
+
+      
+      <section id="panel-pdf" class="tab-panel hidden animate-fade-in space-y-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-sky-800 border-b-2 border-sky-100 pb-3 flex items-center gap-2.5">
+          <span>📄</span><span>詳細な案内（PDFパンフレット）</span>
+        </h2>
+        <p class="text-base text-slate-700 leading-relaxed">
+          PICU案内の詳細な内容について、以下のパンフレット（PDF）からご確認いただけます。必要時印刷してご利用ください。        </p>
+        <div class="bg-sky-50/90 border border-sky-200 rounded-2xl p-6 text-center space-y-4">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-sky-100 text-sky-700 text-2xl">📑</div>
+          <div>
+            <h3 class="font-bold text-slate-800 text-base sm:text-lg">PICU ご家族向け面会案内パンフレット（PDF）</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">※別タブでGoogleドライブのPDFファイルが開きます</p>
+          </div>
+          <div>
+            <a href="https://drive.google.com/file/d/1LjTkrYV7UfCTRemeFWy5e4T2MxVdGVK2/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-8 py-4 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl shadow-md transition text-base">
+              <span>📄 案内パンフレットを開く（PDF）</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      
+      <section id="panel-video" class="tab-panel hidden animate-fade-in space-y-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-sky-800 border-b-2 border-sky-100 pb-3 flex items-center gap-2.5">
+          <span>🎬</span><span>動画で見るPICU案内</span>
+        </h2>
+        <p class="text-base text-slate-700 leading-relaxed">
+          コドモックルPICU（小児集中治療室）について動画にてご案内いたします。重要事項もございますので、お時間のある時に最後までご覧ください。        </p>
+        <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-900 shadow-md border border-slate-200">
+          <iframe id="youtube-iframe" class="w-full h-full" src="https://www.youtube.com/embed/JeHa2UImJQk" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      </section>
+
+      
+      <section id="panel-comingsoon" class="tab-panel hidden animate-fade-in space-y-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-sky-800 border-b-2 border-sky-100 pb-3 flex items-center gap-2.5">
+          <span>✨</span>
+          <span>新しいご案内（準備中）</span>
+        </h2>
+                  <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-6 sm:p-10 text-center space-y-4">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 text-3xl">🛠️</div>
+            <div class="space-y-2 max-w-md mx-auto">
+              <span class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-200/70 text-amber-900">現在準備中です</span>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-800">公開までしばらくお待ちください</h3>
+              <p class="text-sm sm:text-base text-slate-600 leading-relaxed pt-1">
+                こちらのページでは、今後ご家族向けの新しいご案内を追加予定です。準備が整い次第、順次公開いたします。
+              </p>
+            </div>
+            <div class="pt-3">
+              <button onclick="switchTab('home')" class="inline-flex items-center gap-2 px-5 py-2.5 bg-white hover:bg-slate-50 text-sky-700 font-bold text-sm rounded-xl border border-slate-200 transition cursor-pointer">
+                <span>🏠 ホームへ戻る</span>
+              </button>
+            </div>
+          </div>
+              </section>
+
+    </main>
+  </div>
+
+  <footer class="text-center text-xs text-slate-400 py-6 px-4">
+    最終更新日: 2026年12月12日  </footer>
+
+  
+  <nav aria-label="スマホ用下部メニュー" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
+    <div class="grid grid-cols-5 h-16 max-w-lg mx-auto">
+      <button onclick="switchTab('home')" data-mobile-tab="home" class="mobile-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 transition cursor-pointer">
+        <span class="text-lg leading-none">🏠</span><span class="text-[11px] font-bold">ホーム</span>
+      </button>
+      <button onclick="switchTab('rules')" data-mobile-tab="rules" class="mobile-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 transition cursor-pointer">
+        <span class="text-lg leading-none">📋</span><span class="text-[11px] font-bold">面会規則</span>
+      </button>
+      <button onclick="switchTab('video')" data-mobile-tab="video" class="mobile-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 transition cursor-pointer">
+        <span class="text-lg leading-none">🎬</span><span class="text-[11px] font-bold">動画案内</span>
+      </button>
+      <button onclick="switchTab('pdf')" data-mobile-tab="pdf" class="mobile-tab-btn flex flex-col items-center justify-center gap-0.5 text-slate-500 transition cursor-pointer">
+        <span class="text-lg leading-none">📄</span><span class="text-[11px] font-bold">PDF案内</span>
+      </button>
+      <button onclick="openMobileMenu()" class="flex flex-col items-center justify-center gap-0.5 text-sky-700 hover:bg-sky-50 transition cursor-pointer border-l border-slate-100">
+        <span class="text-lg leading-none">☰</span><span class="text-[11px] font-bold">メニュー</span>
+      </button>
+    </div>
+  </nav>
+
+  
+  <div id="mobile-menu-drawer" class="hidden md:hidden fixed inset-0 z-50 bg-slate-900/50 flex flex-col justify-end">
+    <div class="flex-1" onclick="closeMobileMenu()"></div>
+    <div class="bg-white rounded-t-3xl p-5 pb-8 shadow-2xl border-t border-slate-200 animate-slide-up max-h-[85vh] overflow-y-auto">
+      <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto mb-4"></div>
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+        <h3 class="font-bold text-base text-sky-900">案内メニュー一覧</h3>
+        <button onclick="closeMobileMenu()" class="text-xs font-bold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full cursor-pointer">閉じる ✕</button>
+      </div>
+      <div class="grid grid-cols-1 gap-2">
+        <button onclick="selectFromDrawer('home')" data-drawer-tab="home" class="drawer-tab-btn flex items-center gap-3 p-3.5 rounded-xl font-bold text-sm text-left transition cursor-pointer">
+          <span class="text-xl">🏠</span><span>ホーム（お知らせ・病棟の様子）</span>
+        </button>
+        <button onclick="selectFromDrawer('about')" data-drawer-tab="about" class="drawer-tab-btn flex items-center gap-3 p-3.5 rounded-xl font-bold text-sm text-left transition cursor-pointer">
+          <span class="text-xl">🏥</span><span>PICUについて</span>
+        </button>
+        <button onclick="selectFromDrawer('rules')" data-drawer-tab="rules" class="drawer-tab-btn flex items-center gap-3 p-3.5 rounded-xl font-bold text-sm text-left transition cursor-pointer">
+          <span class="text-xl">📋</span><span>面会時間・面会規則</span>
+        </button>
+        <button onclick="selectFromDrawer('rehab')" data-drawer-tab="rehab" class="drawer-tab-btn flex items-center gap-3 p-3.5 rounded-xl font-bold text-sm text-left transition cursor-pointer">
+          <span class="text-xl">🌱</span><span>リハビリテーションについて</span>
+        </button>
+        <button onclick="selectFromDrawer('pdf')" data-drawer-tab="pdf" class="drawer-tab-btn flex items-center gap-3 p-3.5 rounded-xl font-bold text-sm text-left transition cursor-pointer">
+          <span class="text-xl">📄</span><span>詳細な案内（PDFパンフレット）</span>
+        </button>
+        <button onclick="selectFromDrawer('video')" data-drawer-tab="video" class="drawer-tab-btn flex items-center gap-3 p-3.5 rounded-xl font-bold text-sm text-left transition cursor-pointer">
+          <span class="text-xl">🎬</span><span>動画で見るPICU案内</span>
+        </button>
+        <button onclick="selectFromDrawer('comingsoon')" data-drawer-tab="comingsoon" class="drawer-tab-btn flex items-center justify-between p-3.5 rounded-xl font-bold text-sm text-left transition cursor-pointer border border-dashed border-amber-300 bg-amber-50/40">
+          <span class="flex items-center gap-3">
+            <span class="text-xl">✨</span>
+            <span>準備中（今後の拡張枠）</span>
+          </span>
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">準備中</span>
+                  </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      const targetPanel = document.getElementById('panel-' + tabName);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+
+      
+      if (tabName !== 'video') {
+        const yt = document.getElementById('youtube-iframe');
+        if (yt) { const src = yt.src; yt.src = src; }
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('bg-sky-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'hover:bg-sky-50');
+        } else {
+          btn.classList.remove('bg-sky-600', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600', 'hover:bg-sky-50');
+        }
+      });
+
+      document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        if (btn.dataset.mobileTab === tabName) {
+          btn.classList.add('text-sky-600', 'bg-sky-50/80');
+          btn.classList.remove('text-slate-500');
+        } else {
+          btn.classList.remove('text-sky-600', 'bg-sky-50/80');
+          btn.classList.add('text-slate-500');
+        }
+      });
+
+      document.querySelectorAll('.drawer-tab-btn').forEach(btn => {
+        if (btn.dataset.drawerTab === tabName) {
+          btn.classList.add('bg-sky-600', 'text-white');
+          btn.classList.remove('text-slate-700', 'hover:bg-sky-50');
+        } else {
+          btn.classList.remove('bg-sky-600', 'text-white');
+          btn.classList.add('text-slate-700', 'hover:bg-sky-50');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openMobileMenu() { document.getElementById('mobile-menu-drawer').classList.remove('hidden'); }
+    function closeMobileMenu() { document.getElementById('mobile-menu-drawer').classList.add('hidden'); }
+    function selectFromDrawer(tabName) { switchTab(tabName); closeMobileMenu(); }
+
+    const slides = document.querySelectorAll('.slide-item');
+    const dots = document.querySelectorAll('.slide-dot');
+    let currentSlide = 0;
+    let slideInterval = null;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('bg-white', i === index);
+        dot.classList.toggle('scale-110', i === index);
+        dot.classList.toggle('bg-white/45', i !== index);
+      });
+      currentSlide = index;
+    }
+
+    function goToSlide(index) {
+      showSlide(index);
+      restartSlideTimer();
+    }
+
+    function restartSlideTimer() {
+      if (slideInterval) clearInterval(slideInterval);
+      if (slides.length > 1) {
+        slideInterval = setInterval(() => showSlide((currentSlide + 1) % slides.length), 4500);
+      }
+    }
+
+    switchTab('home');
+    restartSlideTimer();
+  </script>
+</body>
+</html>
